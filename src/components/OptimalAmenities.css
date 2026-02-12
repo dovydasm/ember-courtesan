@@ -1,0 +1,128 @@
+.optimal-amenities {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #4a1942;
+}
+
+.optimal-amenities h3 {
+  color: #c9a959;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.total-happiness {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #2d2d44;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.total-happiness .label {
+  color: #9ca3af;
+  font-size: 1rem;
+}
+
+.total-happiness .score {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.total-happiness .score.positive {
+  color: #10b981;
+}
+
+.total-happiness .score.negative {
+  color: #ef4444;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.amenity-card {
+  background: linear-gradient(135deg, #2d2d44 0%, #1f1f2e 100%);
+  border: 1px solid #3a3a5c;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.amenity-category {
+  color: #8b5cf6;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.amenity-name {
+  color: #e0e0e0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.amenity-description {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.no-amenity {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.guest-scores h4 {
+  color: #c9a959;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.scores-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guest-score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2d2d44;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+.guest-score-item .guest-name {
+  color: #e0e0e0;
+  font-size: 0.9rem;
+}
+
+.guest-score-item .guest-score {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.guest-score-item .guest-score.positive {
+  color: #10b981;
+}
+
+.guest-score-item .guest-score.negative {
+  color: #ef4444;
+}
+
+@media (max-width: 768px) {
+  .amenities-grid {
+    grid-template-columns: 1fr;
+  }
+}

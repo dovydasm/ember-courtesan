@@ -1,0 +1,178 @@
+.optimal-combos {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #4a1942;
+}
+
+.combos-header {
+  display: block;
+}
+
+.combos-header .expand-arrow {
+  display: none;
+}
+
+.optimal-combos h3 {
+  color: #c9a959;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.optimal-combos .subtitle {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.combos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.combo-card {
+  background: linear-gradient(135deg, #2d2d44 0%, #1f1f2e 100%);
+  border: 2px solid #3a3a5c;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.combo-card:hover {
+  border-color: #8b5cf6;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.combo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.combo-rank {
+  color: #c9a959;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.combo-score {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.combo-score.positive {
+  color: #10b981;
+}
+
+.combo-score.negative {
+  color: #ef4444;
+}
+
+.combo-guests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.guest-chip {
+  background: linear-gradient(135deg, #4a1942 0%, #7b2869 100%);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.combo-synergies,
+.combo-conflicts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.synergy-label,
+.conflict-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-right: 4px;
+}
+
+.synergy-label {
+  color: #10b981;
+}
+
+.conflict-label {
+  color: #f59e0b;
+}
+
+.synergy-item,
+.conflict-item {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.synergy-item {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.conflict-item {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.more-items {
+  font-size: 0.7rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .optimal-combos {
+    padding: 12px;
+  }
+
+  .combos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .combos-header .expand-arrow {
+    display: block;
+    color: #9ca3af;
+    font-size: 0.8rem;
+  }
+
+  .optimal-combos h3 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+
+  .optimal-combos .subtitle {
+    font-size: 0.75rem;
+    margin-bottom: 0;
+  }
+
+  .combos-list {
+    display: none;
+    margin-top: 12px;
+  }
+
+  .optimal-combos.expanded .combos-list {
+    display: flex;
+  }
+}
