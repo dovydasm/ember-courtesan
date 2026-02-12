@@ -203,6 +203,20 @@ body::before {
   text-decoration: underline;
 }
 
+.github-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--color-gold);
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.github-link:hover {
+  color: var(--color-gold-light);
+  text-decoration: none;
+  transform: scale(1.1);
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
