@@ -168,7 +168,7 @@ export function findGuestConflicts(guestA: Guest, guestB: Guest): string[] {
   return conflicts;
 }
 
-// Find synergies between guests
+// Find synergies between two guests (used for counting)
 export function findGuestSynergies(guestA: Guest, guestB: Guest): string[] {
   const synergies: string[] = [];
   const attrs = ['cleanliness', 'danger', 'decadence', 'excitement', 'formality'] as const;
@@ -180,7 +180,36 @@ export function findGuestSynergies(guestA: Guest, guestB: Guest): string[] {
     if (prefA !== 0 && prefB !== 0 && prefA === prefB) {
       const labels = attributeLabels[attr];
       const label = prefA > 0 ? labels.positive : labels.negative;
-      synergies.push(`Both prefer ${label}`);
+      synergies.push(label);
+    }
+  }
+
+  return synergies;
+}
+
+// Find consolidated synergies for a group of guests
+export function findGroupSynergies(guestList: Guest[]): string[] {
+  const attrs = ['cleanliness', 'danger', 'decadence', 'excitement', 'formality'] as const;
+  const synergies: string[] = [];
+
+  for (const attr of attrs) {
+    const labels = attributeLabels[attr];
+
+    // Count guests preferring positive vs negative
+    let positiveCount = 0;
+    let negativeCount = 0;
+
+    for (const guest of guestList) {
+      const pref = guest.preferences[attr];
+      if (pref > 0) positiveCount++;
+      else if (pref < 0) negativeCount++;
+    }
+
+    if (positiveCount >= 2) {
+      synergies.push(`${positiveCount}x prefer ${labels.positive}`);
+    }
+    if (negativeCount >= 2) {
+      synergies.push(`${negativeCount}x prefer ${labels.negative}`);
     }
   }
 
@@ -197,20 +226,29 @@ export function analyzeGuestCompatibility(selectedGuests: SelectedGuests): {
     .filter((g): g is Guest => g !== null);
 
   const allConflicts: string[] = [];
-  const allSynergies: string[] = [];
-  let compatibilityScore = 0;
+  let conflictCount = 0;
 
   for (let i = 0; i < guestList.length; i++) {
     for (let j = i + 1; j < guestList.length; j++) {
       const conflicts = findGuestConflicts(guestList[i], guestList[j]);
-      const synergies = findGuestSynergies(guestList[i], guestList[j]);
-
       allConflicts.push(...conflicts);
-      allSynergies.push(...synergies);
-
-      compatibilityScore += synergies.length - conflicts.length;
+      conflictCount += conflicts.length;
     }
   }
+
+  const allSynergies = findGroupSynergies(guestList);
+
+  // Count synergy weight: 2x=1, 3x=3, 4x=6 (triangular numbers for equivalent pairwise count)
+  let synergyCount = 0;
+  for (const syn of allSynergies) {
+    const match = syn.match(/^(\d+)x/);
+    if (match) {
+      const n = parseInt(match[1]);
+      synergyCount += (n * (n - 1)) / 2; // pairs from n guests
+    }
+  }
+
+  const compatibilityScore = synergyCount - conflictCount;
 
   return {
     totalConflicts: allConflicts,
@@ -234,14 +272,14 @@ export function findOptimalGuestCombos(topN: number = 10): GuestCompatibility[] 
         for (const g4 of slot4Guests) {
           const guestGroup = [g1, g2, g3, g4];
           const allConflicts: string[] = [];
-          const allSynergies: string[] = [];
 
           for (let i = 0; i < guestGroup.length; i++) {
             for (let j = i + 1; j < guestGroup.length; j++) {
               allConflicts.push(...findGuestConflicts(guestGroup[i], guestGroup[j]));
-              allSynergies.push(...findGuestSynergies(guestGroup[i], guestGroup[j]));
             }
           }
+
+          const allSynergies = findGroupSynergies(guestGroup);
 
           // Also consider how well amenities can satisfy them
           const selectedGuests: SelectedGuests = {
@@ -252,8 +290,18 @@ export function findOptimalGuestCombos(topN: number = 10): GuestCompatibility[] 
           };
           const optimal = findOptimalAmenities(selectedGuests);
 
+          // Count synergy weight: 2x=1, 3x=3, 4x=6 (triangular numbers)
+          let synergyWeight = 0;
+          for (const syn of allSynergies) {
+            const match = syn.match(/^(\d+)x/);
+            if (match) {
+              const n = parseInt(match[1]);
+              synergyWeight += (n * (n - 1)) / 2;
+            }
+          }
+
           // Score = synergies - conflicts + optimal happiness
-          const score = allSynergies.length * 2 - allConflicts.length * 2 + optimal.totalHappiness;
+          const score = synergyWeight * 2 - allConflicts.length * 2 + optimal.totalHappiness;
 
           allCombos.push({
             guests: guestGroup,

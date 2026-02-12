@@ -1,17 +1,29 @@
 .optimal-amenities {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(45, 10, 10, 0.8) 0%, rgba(13, 8, 8, 0.9) 100%);
+  border: 1px solid var(--color-gold-dark);
   padding: 20px;
-  margin-bottom: 20px;
-  border: 1px solid #4a1942;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.optimal-amenities::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
 }
 
 .optimal-amenities h3 {
-  color: #c9a959;
+  font-family: var(--font-display);
+  color: var(--color-gold);
   margin-bottom: 15px;
-  font-size: 1.1rem;
+  font-size: 1rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  text-align: center;
 }
 
 .total-happiness {
@@ -19,28 +31,33 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: #2d2d44;
+  background: rgba(13, 8, 8, 0.6);
+  border: 1px solid var(--color-gold-dark);
   padding: 16px;
-  border-radius: 8px;
   margin-bottom: 20px;
 }
 
 .total-happiness .label {
-  color: #9ca3af;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
 }
 
 .total-happiness .score {
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
 }
 
 .total-happiness .score.positive {
-  color: #10b981;
+  color: #7dcea0;
+  text-shadow: 0 0 10px rgba(16, 100, 60, 0.5);
 }
 
 .total-happiness .score.negative {
-  color: #ef4444;
+  color: #e74c3c;
+  text-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
 }
 
 .amenities-grid {
@@ -51,41 +68,45 @@
 }
 
 .amenity-card {
-  background: linear-gradient(135deg, #2d2d44 0%, #1f1f2e 100%);
-  border: 1px solid #3a3a5c;
-  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(74, 15, 15, 0.4) 0%, rgba(45, 10, 10, 0.6) 100%);
+  border: 1px solid var(--color-gold-dark);
   padding: 12px;
 }
 
 .amenity-category {
-  color: #8b5cf6;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  color: var(--color-gold);
+  font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 8px;
 }
 
 .amenity-name {
-  color: #e0e0e0;
+  font-family: var(--font-display);
+  color: var(--color-text);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   margin-bottom: 4px;
 }
 
 .amenity-description {
-  color: #9ca3af;
-  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
 }
 
 .no-amenity {
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-style: italic;
 }
 
 .guest-scores h4 {
-  color: #c9a959;
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  color: var(--color-gold);
+  font-size: 0.85rem;
   margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .scores-list {
@@ -98,27 +119,29 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #2d2d44;
+  background: rgba(13, 8, 8, 0.5);
+  border-left: 2px solid var(--color-gold-dark);
   padding: 10px 14px;
-  border-radius: 6px;
 }
 
 .guest-score-item .guest-name {
-  color: #e0e0e0;
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  color: var(--color-text);
+  font-size: 0.85rem;
 }
 
 .guest-score-item .guest-score {
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 1rem;
 }
 
 .guest-score-item .guest-score.positive {
-  color: #10b981;
+  color: #7dcea0;
 }
 
 .guest-score-item .guest-score.negative {
-  color: #ef4444;
+  color: #e74c3c;
 }
 
 @media (max-width: 768px) {
